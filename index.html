@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang-key="app_title">Мульти-годинник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav id="sideMenu" class="side-menu">
+  <h3 data-lang-key="menu_heading">Меню</h3>
+  <button class="menu-tab-btn active-tab" onclick="showTab('main')" data-tab="main" data-lang-key="clock_tab">Годинник</button>
+  <button class="menu-tab-btn" onclick="showTab('alarm')" data-tab="alarm" data-lang-key="alarm_tab">Будильник</button>
+  <button class="menu-tab-btn" onclick="showTab('timer')" data-tab="timer" data-lang-key="timer_tab">Таймер</button>
+  <button class="menu-tab-btn" onclick="showTab('stopwatch')" data-tab="stopwatch" data-lang-key="stopwatch_tab">Секундомір</button>
+  <button class="menu-tab-btn" onclick="showTab('todo')" data-tab="todo" data-lang-key="todo_tab">Список справ</button>
+
+  <select id="themeSelect">
+    <option value="auto" data-lang-key="theme_auto">Авто</option>
+    <option value="violet" data-lang-key="theme_violet">Фіолетова</option>
+    <option value="dark" data-lang-key="theme_dark">Темна</option>
+    <option value="light" data-lang-key="theme_light">Світла</option>
+  </select>
+
+  <label for="timeFormatToggle" data-lang-key="time_format_label">12-годинний формат</label>
+  <input type="checkbox" id="timeFormatToggle">
+
+  <button onclick="syncTime()" data-lang-key="sync_time_button">Синхронізувати час</button>
+  <button onclick="showManualTimeModal()" data-lang-key="set_manual_time_button">Встановити час вручну</button>
+
+  <label for="languageSelect" data-lang-key="language_label">Мова:</label>
+  <select id="languageSelect">
+    <option value="uk">Українська</option>
+    <option value="en">English</option>
+  </select>
+</nav>
+
+<main>
+  <section id="mainTab" class="main-tab active">
+    <h2 data-lang-key="clock_tab">Годинник</h2>
+    <div id="currentTime"></div>
+    <div id="currentDate"></div>
+    <div id="currentDay"></div>
+  </section>
+
+  <section id="alarmTab" class="main-tab">
+    <h2 data-lang-key="alarm_heading">Будильник</h2>
+    <input type="time" id="alarmTimeInput">
+    <input type="text" id="alarmNameInput" placeholder="Назва будильника (необов'язково)" data-lang-key="alarm_name_placeholder">
+
+    <label for="alarmSoundSelect" data-lang-key="alarm_sound_label">Звук будильника:</label>
+    <select id="alarmSoundSelect">
+      <option value="standard" data-lang-key="sound_standard">Стандартний</option>
+      <option value="bell" data-lang-key="sound_bell">Дзвінок</option>
+      <option value="chime" data-lang-key="sound_chime">Куранти</option>
+      <option value="custom" data-lang-key="sound_custom">Власний звук</option>
+    </select>
+
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+      <button id="previewSoundBtn" onclick="previewSound()" data-lang-key="preview_sound_button" style="margin:0; padding:8px 14px; font-size:0.9rem;">▶ Послухати</button>
+      <label for="volumeSlider" data-lang-key="volume_label" style="margin:0; width:auto; white-space:nowrap;">Гучність:</label>
+      <input type="range" id="volumeSlider" min="0" max="100" value="70" style="flex:1; min-width:80px; width:auto; margin:0; padding:0; border:none; background:none;"
+        oninput="alarmVolume = this.value/100; saveVolume();">
+      <span id="volumeValue" style="color:#bbb; font-size:0.9rem; min-width:32px;">70%</span>
+    </div>
+
+    <div id="customSoundUploadSection" style="display: none;">
+      <label for="customSoundFileInput" data-lang-key="upload_custom_sound_label">Завантажити свій звук:</label>
+      <input type="file" id="customSoundFileInput" accept="audio/*">
+      <p data-lang-key="custom_sound_info">Рекомендовано .mp3, .wav до 5MB</p>
+      <select id="customSoundListSelect" style="display: none;"></select>
+      <button id="deleteCustomSoundButton" style="display: none;" class="delete-button" data-lang-key="delete_sound_button">Видалити вибраний звук</button>
+    </div>
+
+
+    <label data-lang-key="alarm_repeat_label">Повторювати:</label>
+    <div class="repeat-days">
+      <label><input type="checkbox" data-day="monday" data-lang-key="day_monday">ПН</label>
+      <label><input type="checkbox" data-day="tuesday" data-lang-key="day_tuesday">ВТ</label>
+      <label><input type="checkbox" data-day="wednesday" data-lang-key="day_wednesday">СР</label>
+      <label><input type="checkbox" data-day="thursday" data-lang-key="day_thursday">ЧТ</label>
+      <label><input type="checkbox" data-day="friday" data-lang-key="day_friday">ПТ</label>
+      <label><input type="checkbox" data-day="saturday" data-lang-key="day_saturday">СБ</label>
+      <label><input type="checkbox" data-day="sunday" data-lang-key="day_sunday">НД</label>
+    </div>
+
+    <button onclick="addAlarm()" data-lang-key="add_alarm_button">Додати будильник</button>
+    <ul id="alarmList"></ul>
+  </section>
+
+  <section id="timerTab" class="main-tab">
+    <h2 data-lang-key="timer_heading">Таймер</h2>
+    <div>
+      <input type="number" id="timerHours" value="0" min="0" max="23"><span>год</span>
+      <input type="number" id="timerMinutes" value="0" min="0" max="59"><span>хв</span>
+      <input type="number" id="timerSeconds" value="0" min="0" max="59"><span>сек</span>
+    </div>
+    <button onclick="startTimer()" data-lang-key="start_button">Старт</button>
+    <button onclick="pauseTimer()" data-lang-key="pause_button">Пауза</button>
+    <button onclick="resetTimer()" data-lang-key="reset_button">Скинути</button>
+    <div id="timerDisplay">00:00:00</div>
+    <div id="timerProgressTrack">
+      <div id="timerProgressBar"></div>
+    </div>
+  </section>
+
+  <section id="stopwatchTab" class="main-tab">
+    <h2 data-lang-key="stopwatch_heading">Секундомір</h2>
+    <button onclick="startStopwatch()" data-lang-key="start_button">Старт</button>
+    <button onclick="stopStopwatch()" data-lang-key="stop_button">Стоп</button>
+    <button onclick="addLap()" data-lang-key="lap_button">Коло</button>
+    <button onclick="resetStopwatch()" data-lang-key="reset_button">Скинути</button>
+    <div id="stopwatchDisplay">00:00:00.00</div>
+    <ul id="lapList" class="lap-list"></ul>
+  </section>
+
+  <section id="todoTab" class="main-tab">
+    <h2 data-lang-key="todo_heading">Список справ</h2>
+    <input id="todoInput" type="text" placeholder="Нова справа..." data-lang-key="todo_empty_task">
+    <button onclick="addTodo()" data-lang-key="add_button">Додати</button>
+    <ul id="todoList"></ul>
+  </section>
+</main>
+
+<div id="alarmModal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalAlarmTitle"></h3>
+    <p id="modalAlarmTime"></p>
+    <button id="snoozeButton" data-lang-key="snooze_button">Відкласти (5 хв)</button>
+    <button id="dismissButton" data-lang-key="dismiss_button">Закрити</button>
+  </div>
+</div>
+
+<div id="manualTimeModal" class="modal">
+  <div class="modal-content">
+    <h3 data-lang-key="set_manual_time_heading">Встановити час вручну</h3>
+    <input type="datetime-local" id="manualDateTimeInput">
+    <button onclick="setManualTime()" data-lang-key="set_button">Встановити</button>
+    <button onclick="closeManualTimeModal()" data-lang-key="cancel_button">Скасувати</button>
+  </div>
+</div>
+
+<div id="audioUnlockOverlay" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    z-index: 2000;
+    display: none; /* Hidden by default, shown by script */
+">
+  <span data-lang-key="audio_unlock_message">Натисніть будь-де, щоб увімкнути звук</span>
+</div>
+
+
+<audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+<audio id="bellSound" src="bell.mp3" preload="auto"></audio>
+<audio id="chimeSound" src="chime.mp3" preload="auto"></audio>
+<audio id="timerEndSound" src="timer_end.mp3" preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>

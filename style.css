@@ -1,0 +1,947 @@
+/* =================================== */
+/* Base Styles */
+/* =================================== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to the top */
+  min-height: 100vh;
+  background: #222; /* Default background */
+  color: #fff; /* Default text color */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for themes */
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+main {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box; /* Include padding in width */
+}
+
+/* =================================== */
+/* Tabs and Animations */
+/* =================================== */
+.main-tab {
+  display: none;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  animation-duration: 0.3s; /* Animation duration for tab transition */
+  animation-fill-mode: forwards; /* Keeps the final state of the animation */
+  background-color: rgba(0, 0, 0, 0.3); /* Slightly transparent background for tabs */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.main-tab.active {
+  display: block;
+  animation-name: fadeIn;
+}
+
+/* Tab transition animations */
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =================================== */
+/* Typography and Headings */
+/* =================================== */
+h2 {
+  color: #e0dffd; /* Light violet for headings */
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+h3 {
+  color: #e0dffd;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+/* =================================== */
+/* Inputs, Selects, and Buttons */
+/* =================================== */
+input[type="time"],
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+  width: calc(100% - 22px); /* Account for padding and border */
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background-color: #333;
+  color: #eee;
+  font-size: 1rem;
+  box-sizing: border-box;
+  appearance: none; /* Remove default select arrow */
+}
+
+/* Custom arrow for select */
+select {
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23eee%22%20d%3D%22M287%20197.3L159.2%2069.5c-3.1-3.1-8.2-3.1-11.3%200L5.4%20197.3c-3.1%203.1-3.1%208.2%200%2011.3l11.3%2011.3c3.1%203.1%208.2%203.1%2011.3%200L144.6%20118.3c3.1-3.1%208.2-3.1%2011.3%200L264.4%20219.9c3.1%203.1%208.2%203.1%2011.3%200l11.3-11.3c3.2-3.1%203.2-8.2%200-11.3z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  padding-right: 30px;
+}
+
+
+button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 5px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Delete button specific style */
+.delete-button {
+  background-color: #dc3545;
+  margin-left: 10px;
+}
+
+.delete-button:hover {
+  background-color: #c82333;
+}
+
+/* =================================== */
+/* Checkboxes & Labels */
+/* =================================== */
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e0dffd;
+  font-weight: 500;
+  text-align: left; /* Align labels to the left */
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  margin-right: 5px;
+  width: auto; /* Override default input width */
+  transform: scale(1.2); /* Make checkbox slightly larger */
+  accent-color: #007bff; /* Custom color for checkbox */
+  cursor: pointer;
+}
+
+.repeat-days {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.repeat-days label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0; /* Override default label margin */
+  width: auto; /* Allow items to naturally size */
+}
+
+/* =================================== */
+/* Specific Tab Styles */
+/* =================================== */
+
+/* Clock Tab */
+#currentTime {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #e0dffd;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(160, 100, 255, 0.5); /* Subtle glow */
+}
+
+#currentDate, #currentDay {
+  font-size: 1.5rem;
+  color: #bbb;
+  margin-bottom: 5px;
+}
+
+/* Alarm Tab */
+#alarmList {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.alarm-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+.alarm-item span {
+  margin-right: 10px;
+  color: #e0dffd;
+  font-size: 1.1rem;
+  flex-shrink: 0; /* Prevent text from shrinking too much */
+}
+
+.alarm-item button {
+  margin: 5px 0 5px 10px; /* Adjust margin for buttons in list */
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  flex-shrink: 0; /* Prevent buttons from shrinking */
+}
+
+/* Alarm Toggle Buttons */
+.alarm-toggle-on {
+  background-color: #28a745; /* Green for ON */
+  color: white;
+}
+
+.alarm-toggle-on:hover {
+  background-color: #218838;
+}
+
+.alarm-toggle-off {
+  background-color: #ffc107; /* Yellow for OFF */
+  color: #333;
+}
+
+.alarm-toggle-off:hover {
+  background-color: #e0a800;
+}
+
+
+/* Custom Sound Upload Section */
+#customSoundUploadSection {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%; /* Ensure it takes full width of its parent */
+  box-sizing: border-box;
+}
+
+#customSoundUploadSection label {
+  margin-bottom: 8px;
+  color: #e0dffd;
+}
+
+#customSoundUploadSection input[type="file"],
+#customSoundUploadSection select {
+  width: calc(100% - 20px); /* Adjust based on padding */
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  background-color: #333;
+  color: #eee;
+}
+
+#customSoundUploadSection input[type="file"]::file-selector-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#customSoundUploadSection input[type="file"]::file-selector-button:hover {
+  background-color: #0056b3;
+}
+
+#customSoundUploadSection p {
+  font-size: 0.8em;
+  color: #aaa;
+  margin-top: 0;
+  text-align: center;
+  padding: 0 10px;
+}
+
+#customSoundUploadSection button {
+  background-color: #dc3545; /* Red for delete */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 5px; /* Added margin */
+}
+
+#customSoundUploadSection button:hover {
+  background-color: #c82333;
+}
+
+
+/* Timer & Stopwatch Tabs */
+#timerDisplay, #stopwatchDisplay {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #e0dffd;
+  margin: 20px 0;
+  text-shadow: 0 0 8px rgba(160, 100, 255, 0.4);
+}
+
+#timerTab input[type="number"] {
+  width: 60px; /* Smaller width for number inputs */
+  text-align: center;
+  margin: 0 5px 15px;
+}
+
+#timerTab span {
+  color: #bbb;
+}
+
+/* Todo List Tab */
+#todoInput {
+  margin-bottom: 10px;
+}
+
+#todoList {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: grab; /* Indicates draggable */
+  transition: background-color 0.2s ease;
+}
+
+.todo-item:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.todo-item.dragging {
+  opacity: 0.5;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.todo-item input[type="checkbox"] {
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.todo-item span {
+  flex-grow: 1;
+  text-align: left;
+  color: #e0dffd;
+  font-size: 1.1rem;
+  word-break: break-word; /* Allow long words to break */
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.todo-item .delete-button {
+  margin-left: 15px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.edit-todo-input {
+  flex-grow: 1;
+  background-color: #444;
+  border: 1px solid #777;
+  color: #eee;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 1.1rem;
+}
+
+/* =================================== */
+/* Side Menu */
+/* =================================== */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001; /* Above modal */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.menu-btn:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+  transform: scale(1.05);
+}
+
+.menu-btn:active {
+  transform: translateY(0);
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -250px; /* Hidden by default */
+  width: 250px;
+  height: 100%;
+  background-color: #1a1a1a;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  box-sizing: border-box;
+  transition: left 0.3s ease;
+  z-index: 1000; /* Below menu button, above main content */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.side-menu.open {
+  left: 0; /* Show menu */
+}
+
+.side-menu h3 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #e0dffd;
+  font-size: 1.8rem;
+}
+
+.side-menu button {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 4px 0;
+  padding: 10px 15px;
+  text-align: left;
+  transition: background-color 0.2s ease;
+  width: 100%; /* Full width for menu buttons */
+  color: #eee;
+}
+
+.side-menu button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: none;
+  box-shadow: none;
+}
+
+.side-menu button:active {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: none;
+}
+
+.side-menu select,
+.side-menu label {
+  width: calc(100% - 20px); /* Adjust for padding */
+  margin-top: 15px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.side-menu input[type="checkbox"] {
+  margin-left: 0;
+  margin-right: 10px;
+  margin-bottom: 10px; /* Ensure space below checkbox */
+}
+.side-menu label[for="timeFormatToggle"] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* =================================== */
+/* Modals */
+/* =================================== */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1002; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.7); /* Black w/ opacity */
+  justify-content: center;
+  align-items: center;
+  animation: fadeInModal 0.3s forwards;
+}
+
+.modal-content {
+  background-color: #2a2a2a;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #888;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.3s forwards;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: #e0dffd;
+  font-size: 1.8rem;
+}
+
+.modal-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+.modal-content button {
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 5px; /* Added for consistency */
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* =================================== */
+/* Themes */
+/* =================================== */
+body.theme-dark {
+  background: #1a1a1a;
+  color: #f0f0f0;
+}
+body.theme-dark .main-tab {
+  background-color: rgba(30, 30, 30, 0.4);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+body.theme-dark .alarm-item, body.theme-dark .todo-item {
+  background-color: rgba(30, 30, 30, 0.5);
+}
+body.theme-dark input, body.theme-dark select {
+  background-color: #2c2c2c;
+  border-color: #444;
+  color: #f0f0f0;
+}
+body.theme-dark .side-menu {
+  background-color: #121212;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.7);
+}
+body.theme-dark .modal-content {
+  background-color: #202020;
+  border-color: #555;
+}
+
+
+body.theme-light {
+  background: #e0e0e0;
+  color: #333;
+}
+body.theme-light h2, body.theme-light h3, body.theme-light .alarm-item span {
+  color: #3f51b5; /* Deeper blue for headings */
+}
+body.theme-light #currentTime, body.theme-light #timerDisplay, body.theme-light #stopwatchDisplay {
+  color: #3f51b5;
+  text-shadow: none;
+}
+body.theme-light .main-tab {
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+body.theme-light .alarm-item, body.theme-light .todo-item {
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+body.theme-light input, body.theme-light select {
+  background-color: #f0f0f0;
+  border-color: #ccc;
+  color: #333;
+}
+body.theme-light .side-menu {
+  background-color: #f5f5f5;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+}
+body.theme-light .menu-btn {
+  background-color: rgba(255, 255, 255, 0.7);
+  color: #333;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+body.theme-light .modal-content {
+  background-color: #f8f8f8;
+  border-color: #ccc;
+}
+body.theme-light button {
+  background-color: #3f51b5; /* Blue buttons for light theme */
+  color: white;
+}
+body.theme-light button:hover {
+  background-color: #303f9f;
+}
+body.theme-light .delete-button {
+  background-color: #f44336;
+}
+body.theme-light .delete-button:hover {
+  background-color: #d32f2f;
+}
+body.theme-light .alarm-toggle-on {
+  background-color: #4caf50;
+}
+body.theme-light .alarm-toggle-on:hover {
+  background-color: #43a047;
+}
+body.theme-light .alarm-toggle-off {
+  background-color: #ff9800;
+  color: white;
+}
+body.theme-light .alarm-toggle-off:hover {
+  background-color: #fb8c00;
+}
+body.theme-light select {
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%20197.3L159.2%2069.5c-3.1-3.1-8.2-3.1-11.3%200L5.4%20197.3c-3.1%203.1-3.1%208.2%200%2011.3l11.3%2011.3c3.1%203.1%208.2%203.1%2011.3%200L144.6%20118.3c3.1-3.1%208.2-3.1%2011.3%200L264.4%20219.9c3.1%203.1%208.2%203.1%2011.3%200l11.3-11.3c3.2-3.1%203.2-8.2%200-11.3z%22%2F%3E%3C%2Fsvg%3E'); /* Darker arrow for light theme */
+}
+
+
+body.theme-violet {
+  /* Менш насичений, м'який фіолетовий градієнт */
+  background: linear-gradient(135deg, #7b68ee, #9370db); /* MediumSlateBlue to MediumPurple */
+  color: #e0e0e0; /* Світліший текст для кращого контрасту */
+}
+body.theme-violet h2, body.theme-violet h3, body.theme-violet .alarm-item span {
+  color: #f0f8ff; /* AliceBlue - дуже світлий, майже білий */
+}
+body.theme-violet #currentTime, body.theme-violet #timerDisplay, body.theme-violet #stopwatchDisplay {
+  color: #f0f8ff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); /* Менш інтенсивний тінь */
+}
+body.theme-violet .main-tab {
+  background-color: rgba(123, 104, 238, 0.4); /* Напівпрозорий фон вкладки на основі MediumSlateBlue */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+body.theme-violet .alarm-item, body.theme-violet .todo-item {
+  background-color: rgba(147, 112, 219, 0.5); /* Напівпрозорий фон елементів списку на основі MediumPurple */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+body.theme-violet input, body.theme-violet select {
+  background-color: #a787ed; /* Світліший фіолетовий для полів вводу */
+  border-color: #c0a8f0; /* Ще світліший фіолетовий для обводки */
+  color: #f0f0f0;
+}
+body.theme-violet .side-menu {
+  background-color: #6a5acd; /* SlateBlue для бічного меню */
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+}
+body.theme-violet .menu-btn {
+  background-color: rgba(147, 112, 219, 0.6);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+body.theme-violet .modal-content {
+  background-color: #836fdd; /* Середній фіолетовий для модальних вікон */
+  border-color: #a08ae8;
+}
+body.theme-violet button {
+  background-color: #8a2be2; /* BlueViolet - більш стандартний фіолетовий для кнопок */
+}
+body.theme-violet button:hover {
+  background-color: #7b24cc;
+}
+body.theme-violet .delete-button {
+  background-color: #d32f2f; /* Залишаємо червоний для видалення */
+}
+body.theme-violet .delete-button:hover {
+  background-color: #c62828;
+}
+body.theme-violet .alarm-toggle-on {
+  background-color: #66bb6a; /* Зелений для ввімкнення */
+}
+body.theme-violet .alarm-toggle-on:hover {
+  background-color: #4caf50;
+}
+body.theme-violet .alarm-toggle-off {
+  background-color: #ffa000; /* Помаранчевий для вимкнення */
+  color: white;
+}
+body.theme-violet .alarm-toggle-off:hover {
+  background-color: #ff8f00;
+}
+
+/* Додаємо для input[type="file"]::file-selector-button */
+body.theme-violet input[type="file"]::file-selector-button {
+  background-color: #8a2be2;
+  color: white;
+}
+
+body.theme-violet input[type="file"]::file-selector-button:hover {
+  background-color: #7b24cc;
+}
+
+/* =================================== */
+/* Active Menu Tab */
+/* =================================== */
+.menu-tab-btn.active-tab {
+  background-color: rgba(160, 100, 255, 0.25) !important;
+  color: #e0dffd !important;
+  border-left: 3px solid #a064ff;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+/* =================================== */
+/* Timer Progress Bar */
+/* =================================== */
+#timerProgressTrack {
+  width: 100%;
+  max-width: 400px;
+  height: 8px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 auto 10px;
+}
+
+#timerProgressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7b68ee, #a064ff);
+  border-radius: 4px;
+  transition: width 0.9s linear;
+}
+
+/* =================================== */
+/* Lap List */
+/* =================================== */
+.lap-list {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.3);
+  padding: 6px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 1rem;
+  color: #e0dffd;
+  letter-spacing: 0.05em;
+}
+
+.lap-item:first-child {
+  background-color: rgba(160, 100, 255, 0.2);
+  font-weight: bold;
+}
+
+/* =================================== */
+/* Todo Edit Buttons */
+/* =================================== */
+.edit-button {
+  background-color: #6c757d;
+  margin-left: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.edit-button:hover {
+  background-color: #5a6268;
+}
+
+.save-edit-button {
+  background-color: #28a745;
+  margin-left: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.save-edit-button:hover {
+  background-color: #218838;
+}
+
+.cancel-edit-button {
+  background-color: #6c757d;
+  margin-left: 5px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.cancel-edit-button:hover {
+  background-color: #5a6268;
+}
+
+/* Volume slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #555;
+  outline: none;
+  cursor: pointer;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #7b68ee;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #7b68ee;
+  cursor: pointer;
+  border: none;
+}
+
+/* =================================== */
+/* Responsive additions */
+/* =================================== */
+@media (max-width: 768px) {
+  .lap-list {
+    max-height: 150px;
+  }
+}
+@media (max-width: 768px) {
+  main {
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  #currentTime {
+    font-size: 3rem;
+  }
+
+  #currentDate, #currentDay {
+    font-size: 1.2rem;
+  }
+
+  .menu-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+    top: 10px;
+    left: 10px;
+  }
+
+  .side-menu {
+    width: 200px;
+  }
+
+  .side-menu h3 {
+    font-size: 1.4rem;
+  }
+
+  .side-menu button {
+    padding: 8px 10px;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .modal-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .modal-content p {
+    font-size: 1rem;
+  }
+
+  .alarm-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .alarm-item span {
+    margin-bottom: 5px;
+    margin-right: 0;
+    font-size: 1rem;
+  }
+
+  .alarm-item button {
+    width: calc(100% - 20px); /* Full width for buttons in stacked layout */
+    margin: 5px 0;
+    margin-left: 0; /* Reset left margin */
+  }
+
+  .repeat-days {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
